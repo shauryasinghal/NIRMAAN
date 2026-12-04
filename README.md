@@ -27,7 +27,7 @@ Find opportunities that fit your skills. Understand why they fit. Assemble compl
 ---
 
 > [!NOTE]
-> This documentation describes the implementation recorded in the November 2026 final project report and supplied repository README. The current remote source, live interface, configuration files and CI status could not be independently inspected during this documentation revision. The demo URL is supplied by the team; its availability and hosting topology are not certified here. Screenshots are historical captures from the running application, not fresh production captures.
+> This documentation describes the implementation recorded in the November 2026 final project report and supplied repository README. The current remote source, live interface, configuration files and CI status could not be independently inspected during this documentation revision. The demo URL is supplied by the team; its availability and hosting topology are not certified here. Screenshots in this revision are team-supplied captures dated 4 December 2026; they document the visible interface, not independently verified production behavior.
 
 ## Contents
 
@@ -37,7 +37,7 @@ Find opportunities that fit your skills. Understand why they fit. Assemble compl
 4. [What makes NIRMAAN different](#04-what-makes-nirmaan-different)
 5. [Key features](#05-key-features)
 6. [End-to-end workflow](#06-end-to-end-workflow)
-7. [Platform screenshots](#07-platform-screenshots)
+7. [Application screenshots](#07-application-screenshots)
 8. [System architecture](#08-system-architecture)
 9. [Opportunity recommender](#09-opportunity-recommender)
 10. [AI team builder](#10-ai-team-builder)
@@ -62,6 +62,14 @@ Find opportunities that fit your skills. Understand why they fit. Assemble compl
 NIRMAAN is a student-centric web platform that connects opportunity discovery, explainable ranking, team formation, semantic idea screening and application tracking. Its mission is to make the decisions between finding an opportunity and participating in it more informed, transparent and accessible.
 
 It serves students exploring hackathons, internships, competitions and innovation programs; team leads seeking complementary skills; reviewers evaluating flagged ideas; and administrators overseeing access and catalog operations.
+
+### Platform overview
+
+Landing page presenting the Discover, Validate and Build workflow. The example fit and originality signals are illustrative, not live data.
+
+![Platform overview](docs/screenshots/landing-page.png)
+
+*Figure 1. Platform overview — NIRMAAN application capture, 4 December 2026.*
 
 ## 02 Problem statement
 
@@ -110,6 +118,46 @@ Finding an event is only the beginning. Students must interpret requirements, id
 | Ingestion | Opt-in normalization, deduplication and verification framework | Live feed not verified |
 | Plans | Free plan and forthcoming paid plans | UI only; no billing |
 
+### Student dashboard
+
+Personalized next action, skill gaps, recommended opportunities and workspace counts.
+
+![Student dashboard](docs/screenshots/student-dashboard.png)
+
+*Figure 2. Student dashboard — NIRMAAN application capture, 4 December 2026.*
+
+### User profile and skills
+
+Confirmed skills, resume-derived suggestions awaiting confirmation, preferences and opt-in team visibility.
+
+![User profile and skills](docs/screenshots/user-profile.png)
+
+*Figure 9. User profile and skills — NIRMAAN application capture, 4 December 2026.*
+
+### Application tracking
+
+Empty-state view of the application pipeline, with a route to browse opportunities and begin tracking.
+
+![Application tracking](docs/screenshots/application-tracker.png)
+
+*Figure 10. Application tracking — NIRMAAN application capture, 4 December 2026.*
+
+### Smart alerts
+
+Empty-state view for creating alerts based on opportunity criteria and personal fit.
+
+![Smart alerts](docs/screenshots/smart-alerts.png)
+
+*Figure 11. Smart alerts — NIRMAAN application capture, 4 December 2026.*
+
+### Activity and personalization
+
+Timestamped profile and originality activity, with a notice explaining the five-action threshold for behavioral personalization.
+
+![Activity and personalization](docs/screenshots/activity-history.png)
+
+*Figure 12. Activity and personalization — NIRMAAN application capture, 4 December 2026.*
+
 ## 06 End-to-end workflow
 
 ```mermaid
@@ -133,81 +181,37 @@ flowchart LR
 
 The loop is a product workflow, not a claim of automated submission or outcome-based model retraining.
 
-## 07 Platform screenshots
+## 07 🖥️ Application Screenshots
 
-Captured from the running application with demonstration data, as documented in the final report (figures 4.5–4.16). The accompanying `docs/screenshots/` directory contains the extracted original figures.
+<a id="07-application-screenshots"></a>
 
-### Authentication and onboarding
+The following gallery indexes the original team-supplied application captures. Each link jumps to the corresponding full-width figure and explanation, avoiding duplicate images. [Open the application](https://3-7-53-250.sslip.io/).
 
-![Authentication and onboarding](docs/screenshots/auth.png)
+### Platform overview gallery
 
-*Email sign-in and initial onboarding.*
+[Platform overview](#platform-overview) · [Student dashboard](#student-dashboard)
 
-### Student dashboard
+### User experience and profile
 
-![Student dashboard](docs/screenshots/dashboard.png)
+[User profile and skills](#user-profile-and-skills)
 
-*Personalized recommendations and next actions.*
+### Opportunity discovery and recommendations
 
-### Opportunity discovery
+[Opportunity discovery](#opportunity-discovery) · [Organizations directory](#organizations-directory)
 
-![Opportunity discovery](docs/screenshots/discovery.png)
+### Team building
 
-*Filters and fit-ranked opportunity cards.*
+[Team builder configuration](#team-builder-configuration) · [Team coverage and balance](#team-coverage-and-balance)
 
-### Explainable fit
+### Originality verification and AI analysis
 
-![Explainable fit](docs/screenshots/fit.png)
+[Originality submission](#originality-submission) · [Originality results and AI analysis](#originality-results-and-ai-analysis)
 
-*Score components and why-not blockers.*
+### Application and workspace management
 
-### Team builder
+[Application tracking](#application-tracking) · [Smart alerts](#smart-alerts) · [Activity and personalization](#activity-and-personalization)
 
-![Team builder](docs/screenshots/team.png)
-
-*Required skills and suggested members.*
-
-### Team balance
-
-![Team balance](docs/screenshots/balance.png)
-
-*Coverage and candidate explanations.*
-
-### Idea screening
-
-![Idea screening](docs/screenshots/idea.png)
-
-*Originality form and history.*
-
-### Similarity evidence
-
-![Similarity evidence](docs/screenshots/originality.png)
-
-*Substantial semantic overlap with evidence.*
-
-### Student profile
-
-![Student profile](docs/screenshots/profile.png)
-
-*Skills, preferences and visibility.*
-
-### Application tracker
-
-![Application tracker](docs/screenshots/applications.png)
-
-*Application status board.*
-
-### Reviewer and admin portals
-
-![Reviewer and admin portals](docs/screenshots/portals.png)
-
-*Review queue and administration.*
-
-### Review decisions
-
-![Review decisions](docs/screenshots/review.png)
-
-*Evidence and decision controls.*
+Authentication, detailed fit breakdown, chatbot conversations, pricing and reviewer/admin screens are documented elsewhere in this README but are not pictured in the supplied captures.
 
 ## 08 System architecture
 
@@ -277,6 +281,22 @@ flowchart LR
     C --> B[Counterfactual blockers]
 ```
 
+### Opportunity discovery
+
+Search, category and domain filters, fit scores and matched or missing skills. Listings marked Demo data are not verified live postings.
+
+![Opportunity discovery](docs/screenshots/opportunity-discovery.png)
+
+*Figure 3. Opportunity discovery — NIRMAAN application capture, 4 December 2026.*
+
+### Organizations directory
+
+Searchable organization cards with opportunity counts and categories derived from the catalog.
+
+![Organizations directory](docs/screenshots/organizations.png)
+
+*Figure 4. Organizations directory — NIRMAAN application capture, 4 December 2026.*
+
 ## 10 AI team builder
 
 The builder starts with the requester and greedily selects opted-in candidates by marginal contribution. Required skills carry more weight than preferred skills. Compatibility considers known availability, experience and interest similarity; duplication reduces gain.
@@ -305,6 +325,22 @@ flowchart TD
     G --> H[Save team and invite]
 ```
 
+### Team builder configuration
+
+Select an opportunity or required skills and set the maximum team size.
+
+![Team builder configuration](docs/screenshots/team-builder.png)
+
+*Figure 5. Team builder configuration — NIRMAAN application capture, 4 December 2026.*
+
+### Team coverage and balance
+
+The example covers all four required skills with two members, displays a balance score of 83 and explains the suggested collaborator’s contribution.
+
+![Team coverage and balance](docs/screenshots/team-balance.png)
+
+*Figure 6. Team coverage and balance — NIRMAAN application capture, 4 December 2026.*
+
 ## 11 Originality checker
 
 The checker encodes idea text with `all-MiniLM-L6-v2` into normalized 384-dimensional vectors. PostgreSQL with pgvector uses an HNSW cosine index to retrieve similar reference ideas. Longer text is searched in sentence-packed sections to account for the model's 256-token limit. Word trigram overlap supplements semantic evidence; peer submissions are visible only to authorized reviewers.
@@ -330,6 +366,22 @@ flowchart TD
     S --> G[Optional Gemini analysis]
     G --> H[Validated qualitative report]
 ```
+
+### Originality submission
+
+Submit an idea title, description, optional domain and structured details for semantic screening.
+
+![Originality submission](docs/screenshots/originality-checker.png)
+
+*Figure 7. Originality submission — NIRMAAN application capture, 4 December 2026.*
+
+### Originality results and AI analysis
+
+The example shows a pending human review, a measured similarity of 85%, a visible reference match of 28%, and separate Gemini qualitative analysis. The interface also indicates a private peer match; its details are not exposed. Similarity is not a plagiarism finding.
+
+![Originality results and AI analysis](docs/screenshots/originality-results.png)
+
+*Figure 8. Originality results and AI analysis — NIRMAAN application capture, 4 December 2026.*
 
 ## 12 Generative AI and assistant
 
